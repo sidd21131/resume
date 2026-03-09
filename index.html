@@ -588,6 +588,140 @@
             border-radius: var(--radius-pill);
         }
 
+        .edu-sgpa-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .edu-sgpa {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+            background: var(--accent-dim);
+            color: var(--accent-light);
+        }
+
+        .view-marksheet-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            font-family: var(--font);
+            color: var(--accent-light);
+            background: transparent;
+            border: 1px solid var(--accent);
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .view-marksheet-btn:hover {
+            background: var(--accent-dim);
+            box-shadow: 0 0 16px var(--accent-dim);
+            transform: translateY(-1px);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            height: 85vh;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+            animation: modalIn 0.3s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 18px;
+            font-family: var(--font);
+        }
+
+        .modal-close:hover {
+            background: var(--accent-dim);
+            color: var(--text-primary);
+            border-color: var(--accent);
+        }
+
+        .modal-body {
+            height: calc(100% - 56px);
+        }
+
+        .modal-body iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        @keyframes modalIn {
+            from {
+                transform: scale(0.95) translateY(10px);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
         /* ============================== */
         /*            SKILLS              */
         /* ============================== */
@@ -968,6 +1102,19 @@
                 color: #0d9e6b;
             }
 
+            .edu-sgpa {
+                background: #eeeef8;
+                color: #6246ea;
+            }
+
+            .view-marksheet-btn {
+                display: none;
+            }
+
+            .modal-overlay {
+                display: none !important;
+            }
+
             .avatar img {
                 border-radius: 50%;
             }
@@ -1311,6 +1458,28 @@
                             </div>
                         </div>
 
+                        <!-- F.E. Result -->
+                        <div class="edu-card">
+                            <div class="edu-icon-badge">📋</div>
+                            <div class="edu-degree">F.E. (First Year Engineering)</div>
+                            <div class="edu-school">Ajeenkya DY Patil School of Engineering</div>
+                            <div class="edu-location">Pune, India · 2024-25</div>
+                            <div class="edu-sgpa-row">
+                                <div class="edu-sgpa">📊 Sem 1: <strong>8.64 SGPA</strong></div>
+                                <div class="edu-sgpa">📊 Sem 2: <strong>8.14 SGPA</strong></div>
+                            </div>
+                            <button class="view-marksheet-btn" onclick="openMarksheet()">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <polyline points="14 2 14 8 20 8" />
+                                    <line x1="16" y1="13" x2="8" y2="13" />
+                                    <line x1="16" y1="17" x2="8" y2="17" />
+                                </svg>
+                                View Marksheet
+                            </button>
+                        </div>
+
                         <!-- 12th HSC -->
                         <div class="edu-card">
                             <div class="edu-icon-badge">📚</div>
@@ -1498,6 +1667,19 @@
         </footer>
     </div>
 
+    <!-- Marksheet Modal -->
+    <div class="modal-overlay" id="marksheetModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-title">📋 F.E. Marksheet — Siddhant Sontakke</span>
+                <button class="modal-close" onclick="closeMarksheet()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <iframe src="" id="marksheetFrame"></iframe>
+            </div>
+        </div>
+    </div>
+
     <script>
         // Animate sections on scroll
         const observer = new IntersectionObserver((entries) => {
@@ -1528,6 +1710,33 @@
 
         const langSection = document.getElementById('languages');
         if (langSection) langObserver.observe(langSection);
+
+        // Marksheet modal
+        function openMarksheet() {
+            const modal = document.getElementById('marksheetModal');
+            const frame = document.getElementById('marksheetFrame');
+            frame.src = 'marksheet-fy.pdf';
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMarksheet() {
+            const modal = document.getElementById('marksheetModal');
+            const frame = document.getElementById('marksheetFrame');
+            modal.classList.remove('active');
+            frame.src = '';
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on overlay click
+        document.getElementById('marksheetModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeMarksheet();
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMarksheet();
+        });
     </script>
 </body>
 
