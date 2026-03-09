@@ -522,6 +522,11 @@
             border-radius: var(--radius-sm);
             padding: 18px;
             position: relative;
+            margin-bottom: 12px;
+        }
+
+        .edu-card:last-child {
+            margin-bottom: 0;
         }
 
         .edu-icon-badge {
@@ -559,6 +564,26 @@
             font-size: 12px;
             color: var(--text-secondary);
             background: var(--accent-dim);
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+        }
+
+        .edu-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+
+        .edu-percentage {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--green);
+            background: var(--green-dim);
             padding: 4px 12px;
             border-radius: var(--radius-pill);
         }
@@ -938,6 +963,15 @@
                 border-color: #e0e0e8;
             }
 
+            .edu-percentage {
+                background: #e8f8f0;
+                color: #0d9e6b;
+            }
+
+            .avatar img {
+                border-radius: 50%;
+            }
+
             .edu-school {
                 color: #6246ea;
             }
@@ -1054,7 +1088,8 @@
             <div class="header-content">
                 <div class="avatar-wrapper">
                     <div class="avatar">
-                        <span>SS</span>
+                        <img src="profile.jpg" alt="Siddhant Sontakke"
+                            style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
                     </div>
                     <div class="avatar-ring"></div>
                 </div>
@@ -1256,20 +1291,65 @@
                             </div>
                             <h2>Education</h2>
                         </div>
+                        <!-- B.E. -->
                         <div class="edu-card">
                             <div class="edu-icon-badge">🎓</div>
                             <div class="edu-degree">B.E. — Artificial Intelligence &amp; Data Science</div>
                             <div class="edu-school">Ajeenkya DY Patil School of Engineering</div>
                             <div class="edu-location">Pune, India</div>
-                            <div class="edu-year">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2">
-                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                                    <line x1="16" y1="2" x2="16" y2="6" />
-                                    <line x1="8" y1="2" x2="8" y2="6" />
-                                    <line x1="3" y1="10" x2="21" y2="10" />
-                                </svg>
-                                Expected Graduation: 2028
+                            <div class="edu-meta-row">
+                                <div class="edu-year">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                        <line x1="16" y1="2" x2="16" y2="6" />
+                                        <line x1="8" y1="2" x2="8" y2="6" />
+                                        <line x1="3" y1="10" x2="21" y2="10" />
+                                    </svg>
+                                    Expected Graduation: 2028
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 12th HSC -->
+                        <div class="edu-card">
+                            <div class="edu-icon-badge">📚</div>
+                            <div class="edu-degree">HSC (12th) — Science</div>
+                            <div class="edu-school">Shri Gopal High School &amp; Junior College</div>
+                            <div class="edu-location">Sadashiv Peth, Pune</div>
+                            <div class="edu-meta-row">
+                                <div class="edu-year">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                        <line x1="16" y1="2" x2="16" y2="6" />
+                                        <line x1="8" y1="2" x2="8" y2="6" />
+                                        <line x1="3" y1="10" x2="21" y2="10" />
+                                    </svg>
+                                    2024
+                                </div>
+                                <div class="edu-percentage">📊 70%</div>
+                            </div>
+                        </div>
+
+                        <!-- 10th SSC -->
+                        <div class="edu-card">
+                            <div class="edu-icon-badge">📖</div>
+                            <div class="edu-degree">SSC (10th)</div>
+                            <div class="edu-school">Madhyamik Vidyalay Keshavnagar</div>
+                            <div class="edu-location">PCMC, Pune</div>
+                            <div class="edu-meta-row">
+                                <div class="edu-year">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                        <line x1="16" y1="2" x2="16" y2="6" />
+                                        <line x1="8" y1="2" x2="8" y2="6" />
+                                        <line x1="3" y1="10" x2="21" y2="10" />
+                                    </svg>
+                                    2022
+                                </div>
+                                <div class="edu-percentage">📊 88.60%</div>
                             </div>
                         </div>
                     </section>
